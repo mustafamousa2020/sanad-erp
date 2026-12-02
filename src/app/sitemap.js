@@ -8,6 +8,7 @@ export default function sitemap() {
       changeFrequency: 'weekly',
       priority: 1.0,
       images: [
+        `${baseUrl}/og-sanad.jpg`,
         `${baseUrl}/logo.jpg`,
         `${baseUrl}/screenshots/dashboard.jpg`,
         `${baseUrl}/screenshots/pos.jpg`,

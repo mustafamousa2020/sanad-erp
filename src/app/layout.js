@@ -15,7 +15,11 @@ const inter = Inter({
   display: 'swap',
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://sanad-erp-two.vercel.app';
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sanad-erp-two.vercel.app').replace(
+  /\/+$/,
+  ''
+);
+const OG_IMAGE_URL = `${SITE_URL}/og-sanad.jpg`;
 
 export const viewport = {
   width: 'device-width',
@@ -41,27 +45,29 @@ export const metadata = {
     'برنامج مراكز صيانة كمبيوتر وموبايل',
     'نظام نقاط البيع POS',
   ],
-  authors: [{ name: 'SANAD ERP', url: SITE_URL }],
+  authors: [{ name: 'SANAD ERP', url: `${SITE_URL}/` }],
   creator: 'SANAD ERP',
   publisher: 'SANAD ERP',
   category: 'business',
   alternates: {
-    canonical: '/',
+    canonical: `${SITE_URL}/`,
   },
   openGraph: {
     title: 'سند ERP | إدارة شغلك بالكامل. من مكان واحد.',
     description:
-      'نظام متكامل لإدارة المبيعات والمخزون والحسابات والصيانة لسطح المكتب. يعمل بدون إنترنت، بياناتك على جهازك، وبترخيص شراء لمرة واحدة بدون اشتراكات إجبارية.',
-    url: SITE_URL,
+      'نظام ديسكتوب متكامل لإدارة المبيعات (POS) والمخزون والحسابات ومراكز الصيانة. يعمل بدون إنترنت بترخيص شراء لمرة واحدة (1,499 ج.م) بدون اشتراكات شهرية.',
+    url: `${SITE_URL}/`,
     siteName: 'سند ERP | SANAD ERP',
     locale: 'ar_EG',
     type: 'website',
     images: [
       {
-        url: '/screenshots/dashboard.jpg',
-        width: 1280,
-        height: 753,
-        alt: 'لوحة التحكم الرئيسية في نظام سند ERP لسطح المكتب',
+        url: OG_IMAGE_URL,
+        secureUrl: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        type: 'image/jpeg',
+        alt: 'سند ERP — نظام إدارة المبيعات والمخزون والحسابات والصيانة بدون إنترنت',
       },
     ],
   },
@@ -69,8 +75,15 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'سند ERP | إدارة شغلك بالكامل. من مكان واحد.',
     description:
-      'نظام متكامل لإدارة المبيعات والمخزون والحسابات والصيانة لسطح المكتب. يعمل بدون إنترنت وبترخيص شراء لمرة واحدة.',
-    images: ['/screenshots/dashboard.jpg'],
+      'نظام ديسكتوب متكامل لإدارة المبيعات والمخزون والحسابات والصيانة. يعمل بدون إنترنت وبترخيص شراء لمرة واحدة.',
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: 'سند ERP — نظام إدارة المبيعات والمخزون والحسابات والصيانة بدون إنترنت',
+      },
+    ],
   },
   robots: {
     index: true,
@@ -85,6 +98,7 @@ export const metadata = {
   },
   icons: {
     icon: '/logo.jpg',
+    shortcut: '/logo.jpg',
     apple: '/logo.jpg',
   },
 };
@@ -100,8 +114,8 @@ export default function RootLayout({ children }) {
         applicationCategory: 'BusinessApplication',
         description:
           'نظام سطح مكتب متكامل لإدارة المبيعات ونقاط البيع (POS) والمخزون والحسابات والصيانة، يعمل محلياً بدون إنترنت بترخيص شراء لمرة واحدة.',
-        url: SITE_URL,
-        image: `${SITE_URL}/screenshots/dashboard.jpg`,
+        url: `${SITE_URL}/`,
+        image: OG_IMAGE_URL,
         screenshot: [
           `${SITE_URL}/screenshots/dashboard.jpg`,
           `${SITE_URL}/screenshots/pos.jpg`,
@@ -123,7 +137,7 @@ export default function RootLayout({ children }) {
       {
         '@type': 'Organization',
         name: 'سند ERP | SANAD ERP',
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
         logo: `${SITE_URL}/logo.jpg`,
         contactPoint: {
           '@type': 'ContactPoint',
@@ -142,13 +156,13 @@ export default function RootLayout({ children }) {
       dir="rtl"
       className={`${ibmPlexArabic.variable} ${inter.variable}`}
     >
-      <head>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body>{children}</body>
+        {children}
+      </body>
     </html>
   );
 }
