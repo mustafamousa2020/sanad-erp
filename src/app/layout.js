@@ -20,7 +20,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://sanad-erp-two.verc
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#071713',
+  themeColor: '#146248',
 };
 
 export const metadata = {

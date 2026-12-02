@@ -387,7 +387,7 @@ export default function HomePage() {
         </section>
 
         {/* 3. VALUE PROPOSITION SECTION */}
-        <section className="section section-alt" id="value">
+        <section className="section section-cream" id="value">
           <div className="container">
             <div className="section-header">
               <span className="eyebrow">{VALUE_SECTION.eyebrow}</span>
@@ -497,7 +497,7 @@ export default function HomePage() {
         </section>
 
         {/* 5. THE TWO EDITIONS */}
-        <section className="section section-alt" id="editions">
+        <section className="section section-deep" id="editions">
           <div className="container">
             <div className="section-header">
               <span className="eyebrow">{EDITIONS_SECTION.eyebrow}</span>
@@ -557,7 +557,7 @@ export default function HomePage() {
         </section>
 
         {/* 6. WHY SANAD SECTION */}
-        <section className="section" id="why-sanad">
+        <section className="section section-cream" id="why-sanad">
           <div className="container">
             <div className="section-header">
               <span className="eyebrow">{WHY_SANAD_SECTION.eyebrow}</span>
@@ -587,7 +587,7 @@ export default function HomePage() {
         </section>
 
         {/* 7. HOW IT WORKS (4 STEPS) */}
-        <section className="section section-alt" id="how-it-works">
+        <section className="section" id="how-it-works">
           <div className="container">
             <div className="section-header">
               <span className="eyebrow">{HOW_IT_WORKS_SECTION.eyebrow}</span>
@@ -615,7 +615,7 @@ export default function HomePage() {
         </section>
 
         {/* 8. PRICING SECTION */}
-        <section className="section" id="pricing">
+        <section className="section section-deep" id="pricing">
           <div className="container">
             <div className="section-header">
               <span className="eyebrow">{PRICING_SECTION.eyebrow}</span>
@@ -714,7 +714,7 @@ export default function HomePage() {
         </section>
 
         {/* 9. VIDEOS SECTION (Interactive Video Tabs) */}
-        <section className="section section-alt" id="videos">
+        <section className="section" id="videos">
           <div className="container">
             <div className="section-header">
               <span className="eyebrow">
@@ -824,7 +824,7 @@ export default function HomePage() {
         </section>
 
         {/* 10. CREDIBILITY SECTION */}
-        <section className="section section-alt" id="credibility">
+        <section className="section section-deep" id="credibility">
           <div className="container">
             <div className="section-header">
               <span className="eyebrow">{CREDIBILITY_SECTION.eyebrow}</span>
@@ -845,7 +845,7 @@ export default function HomePage() {
         </section>
 
         {/* 11. FAQ SECTION (10 QUESTIONS) */}
-        <section className="section" id="faq">
+        <section className="section section-cream" id="faq">
           <div className="container">
             <div className="section-header">
               <span className="eyebrow">الأسئلة الشائعة</span>
@@ -900,7 +900,7 @@ export default function HomePage() {
         </section>
 
         {/* 12. LEAD / TRIAL REQUEST FORM SECTION */}
-        <section className="section section-alt" id="lead-form">
+        <section className="section" id="lead-form">
           <div className="container form-section-grid">
             <div className="form-info-box">
               <span className="eyebrow" style={{ alignSelf: 'flex-start' }}>
@@ -1172,7 +1172,7 @@ export default function HomePage() {
                   <h3 style={{ fontSize: '1.4rem', fontWeight: 700 }}>
                     تم تسجيل طلبك بنجاح!
                   </h3>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+                  <p className="form-success-subtitle">
                     الخطوة التالية: يمكنك الآن تحميل ملف التثبيت (Setup.exe) للنسخة التي اخترتها
                     مباشرة، أو مراسلتنا على واتساب لتأكيد بياناتك واستلام التفعيل.
                   </p>
@@ -1271,7 +1271,7 @@ export default function HomePage() {
         </section>
 
         {/* 13. CLOSING CTA SECTION */}
-        <section className="section" id="final-cta">
+        <section className="section section-deep" id="final-cta">
           <div className="container">
             <div className="final-cta-box">
               <h2 className="section-title">{FINAL_CTA_CONTENT.title}</h2>
